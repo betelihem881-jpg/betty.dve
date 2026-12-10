@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Betelihem.dev | Front-End Web Developer & Digital Solutions</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons via CDN for crisp UI icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- =========================================================================
+       CUSTOM CSS (Copy this <style> block into css/style.css for local folder)
+       ========================================================================= -->
+  <style>
+    /* CSS Custom Properties (Sage Green, Warm Cream & Terracotta Palette) */
+    :root {
+      --bg-primary: #F6F4EC;            /* Warm Cream main background */
+      --bg-secondary: #E6ECE3;          /* Soft Sage Green alternate sections */
+      --bg-card: #FAF8F2;               /* Elevated Warm Ivory/Cream cards */
+      --bg-muted-green: #DCE5D8;        /* Muted Green subtle containers */
+      --text-primary: #242A26;          /* Dark Charcoal headings & body text */
+      --text-secondary: #535E56;        /* Muted Charcoal-Green secondary text */
+      --accent-primary: #D96B43;        /* Terracotta Orange primary CTA & links */
+      --accent-primary-hover: #C25832;  /* Deeper Terracotta on hover */
+      --accent-primary-subtle: rgba(217, 107, 67, 0.13);
+      --accent-sage: #5E7863;           /* Muted Green for icons & badges */
+      --accent-sage-subtle: rgba(94, 120, 99, 0.14);
+      --border-color: rgba(36, 42, 38, 0.11);
+      --nav-bg: rgba(246, 244, 236, 0.94);
+      --shadow-card: 0 10px 28px rgba(36, 42, 38, 0.07);
+      --btn-text: #FAF8F2;
+    }
+
+    /* Dark Mode Theme Overrides (Deep Forest Charcoal + Terracotta & Sage) */
+    body.dark-mode {
+      --bg-primary: #181E1A;            /* Deep Forest Charcoal */
+      --bg-secondary: #1F2722;          /* Dark Muted Sage surface */
+      --bg-card: #242E28;               /* Elevated Dark Sage card */
+      --bg-muted-green: #2B3730;
+      --text-primary: #F4F1E8;          /* Warm Cream text */
+      --text-secondary: #B4BEB6;        /* Soft Sage-Gray secondary text */
+      --accent-primary: #E07A54;        /* Warm Terracotta Orange */
+      --accent-primary-hover: #EB8D6A;
+      --accent-primary-subtle: rgba(224, 122, 84, 0.16);
+      --accent-sage: #8BA88E;           /* Soft Sage icons & accents */
+      --accent-sage-subtle: rgba(139, 168, 142, 0.16);
+      --border-color: rgba(244, 241, 232, 0.1);
+      --nav-bg: rgba(24, 30, 26, 0.93);
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.32);
+      --btn-text: #FAF8F2;
+    }
+
+    /* Smooth Scrolling & Sticky Navbar Offset */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section {
+      scroll-margin-top: 75px;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4, .navbar-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Custom Utility Classes */
+    .text-gold {
+      color: var(--accent-primary) !important;
+    }
+
+    .text-sage {
+      color: var(--accent-sage) !important;
+    }
+
+    .text-muted-custom {
+      color: var(--text-secondary) !important;
+    }
+
+    .bg-section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Section Header Styling */
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-sage);
+      background-color: var(--accent-sage-subtle);
+      padding: 0.35rem 0.9rem;
+      border-radius: 50rem;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Navigation Bar */
+    .navbar-custom {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--text-primary) !important;
+    }
+
+    .navbar-brand span {
+      color: var(--accent-primary);
+    }
+
+    .nav-link {
+      color: var(--text-secondary) !important;
+      font-weight: 500;
+      padding: 0.5rem 0.9rem !important;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+      color: var(--accent-primary) !important;
+    }
+
+    /* Mobile Hamburger Toggler Adaptation */
+    .navbar-toggler {
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 0.2rem var(--accent-primary-subtle);
+    }
+
+    /* Custom Terracotta Solid & Outline Buttons */
+    .btn-gold {
+      background-color: var(--accent-primary);
+      color: var(--btn-text);
+      font-weight: 600;
+      border: 1px solid var(--accent-primary);
+      border-radius: 0.7rem;
+      padding: 0.65rem 1.4rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-gold:hover,
+    .btn-gold:focus {
+      background-color: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+      color: var(--btn-text);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(217, 107, 67, 0.28);
+    }
+
+    .btn-outline-gold {
+      background-color: transparent;
+      color: var(--accent-primary);
+      font-weight: 600;
+      border: 1.5px solid var(--accent-primary);
+      border-radius: 0.7rem;
+      padding: 0.65rem 1.4rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-gold:hover,
+    .btn-outline-gold.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--btn-text);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 6.5rem 0 5rem;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      background: radial-gradient(circle at 88% 22%, var(--accent-sage-subtle), transparent 48%),
+                  radial-gradient(circle at 12% 82%, var(--accent-primary-subtle), transparent 45%);
+    }
+
+    .greeting-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--accent-sage-subtle);
+      color: var(--accent-sage);
+      border: 1px solid rgba(94, 120, 99, 0.28);
+      padding: 0.45rem 1rem;
+      border-radius: 50rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .profile-frame {
+      position: relative;
+      display: inline-block;
+      padding: 0.55rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-sage), var(--accent-primary));
+      box-shadow: var(--shadow-card);
+    }
+
+    .profile-img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border: 5px solid var(--bg-primary);
+    }
+
+    @media (min-width: 992px) {
+      .profile-img {
+        width: 340px;
+        height: 340px;
+      }
+    }
+
+    /* Cards & Interactive Hover Transitions */
+    .custom-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1.1rem;
+      box-shadow: var(--shadow-card);
+      color: var(--text-primary);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .custom-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-sage);
+    }
+
+    .card-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-muted-green);
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .custom-card:hover .card-img-wrapper img {
+      transform: scale(1.04);
+    }
+
+    /* Skill Badges & Progress Bars */
+    .skill-badge {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      border-radius: 0.85rem;
+      box-shadow: 0 4px 14px rgba(36, 42, 38, 0.04);
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .skill-badge:hover {
+      border-color: var(--accent-sage);
+      transform: translateY(-2px);
+    }
+
+    .skill-percent-pill {
+      background-color: var(--accent-sage-subtle);
+      color: var(--accent-sage);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.6rem;
+    }
+
+    .progress {
+      height: 7px;
+      background-color: var(--bg-muted-green);
+      border-radius: 999px;
+      margin-top: 0.55rem;
+    }
+
+    .progress-bar-gold {
+      background-color: var(--accent-primary);
+      border-radius: 999px;
+    }
+
+    .tech-tag {
+      background-color: var(--accent-sage-subtle);
+      color: var(--accent-sage);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.45rem;
+    }
+
+    /* Contact Form Inputs */
+    .form-control-custom {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 0.7rem;
+      padding: 0.75rem 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control-custom:focus {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 0.22rem var(--accent-primary-subtle);
+    }
+
+    .form-control-custom::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.75;
+    }
+
+    /* Contact Info Cards & Copy Button */
+    .contact-info-item {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 0.9rem;
+      padding: 1.1rem 1.25rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact-info-item:hover {
+      border-color: var(--accent-sage);
+      transform: translateY(-2px);
+    }
+
+    .contact-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 0.7rem;
+      background-color: var(--accent-sage-subtle);
+      color: var(--accent-sage);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       SECTION 1: NAVIGATION BAR (<header> / <nav>)
+       ========================================================================= -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-custom py-3" aria-label="Main Navigation">
+      <div class="container">
+        <!-- Brand Identity -->
+        <a class="navbar-brand" href="#home">Betelihem<span>.dev</span></a>
+
+        <!-- Responsive Hamburger Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-3"></i>
+        </button>
+
+        <!-- Collapsible Navigation Links & Theme Toggle -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills-projects">Skills &amp; Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+              <!-- Dark / Light Mode Toggle Button -->
+              <button id="themeToggle" type="button" class="btn btn-outline-gold btn-sm d-inline-flex align-items-center gap-2 px-3 py-2" aria-label="Toggle color theme">
+                <i class="bi bi-moon-fill" id="themeIcon"></i>
+                <span id="themeLabel">Dark Mode</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         SECTION 2: HERO SECTION (#home)
+         ========================================================================= -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <!-- Left Column: Dynamic Greeting, Title, Pitch, CTA -->
+          <div class="col-lg-7 text-center text-lg-start">
+            <div class="mb-3">
+              <span id="dynamicGreeting" class="greeting-badge">
+                <i class="bi bi-stars"></i> Welcome! Let's build something great
+              </span>
+            </div>
+
+            <h1 class="display-4 fw-bold mb-3">
+              Hi, I'm <span class="text-gold">Betelihem Assay</span>
+            </h1>
+
+            <p class="lead text-muted-custom mb-4 mx-auto mx-lg-0" style="max-width: 600px;">
+              I am a passionate Information Systems student interested in technology, E-commerce Website Development, Cafe Website Development, Restaurant Website Development, and Highlight Football Media Hub Web Development.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+              <a href="#skills-projects" class="btn btn-gold">
+                <i class="bi bi-grid-1x2-fill me-2"></i>View My Projects
+              </a>
+              <a href="#contact" class="btn btn-outline-gold">
+                <i class="bi bi-chat-dots me-2"></i>Start a Project
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Circular Profile Portrait -->
+          <div class="col-lg-5 text-center">
+            <div class="profile-frame">
+              <img
+                src="https://i.ibb.co/TxnZjfpq/photo-2026-05-08-10-44-59.jpg"
+                onerror="this.onerror=null; this.src='https://placehold.co/400x400/E6ECE3/242A26?text=Betelihem.dev';"
+                alt="Betelihem - Front-End Web Developer Portrait"
+                class="img-fluid rounded-circle profile-img"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: ABOUT ME (#about)
+         ========================================================================= -->
+    <section id="about" class="py-5 bg-section-alt">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Who I Am</span>
+          <h2 class="fw-bold display-6">About Me</h2>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Left Column: Background, Architecture Focus & Goals -->
+          <div class="col-md-6">
+            <div class="custom-card h-100 p-4 p-lg-5">
+              <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="background-color: var(--accent-sage-subtle); color: var(--accent-sage);">
+                <i class="bi bi-code-slash fs-4"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-3">Crafting Modern Web Experiences</h3>
+              <p class="text-muted-custom mb-3">
+                As a passionate Front-End Web Developer and Computer Science student, I bridge creative visual design with structured, semantic front-end engineering.
+              </p>
+              <p class="text-muted-custom mb-0">
+                Whether launching an online retail storefront, an inviting hospitality menu for a local cafe or restaurant, or a custom media hub, my goal is to deliver fast, accessible, and maintainable websites that help businesses grow online.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Key Strengths & Business Focus -->
+          <div class="col-md-6">
+            <div class="custom-card h-100 p-4 p-lg-5">
+              <div class="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-3" style="background-color: var(--accent-sage-subtle); color: var(--accent-sage);">
+                <i class="bi bi-award fs-4"></i>
+              </div>
+              <h3 class="h4 fw-bold mb-4">Core Strengths &amp; Solutions</h3>
+
+              <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                <li class="d-flex align-items-start gap-3">
+                  <i class="bi bi-phone-fill text-sage fs-5 mt-1"></i>
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">Mobile-First UI &amp; Responsive Design</h4>
+                    <p class="small text-muted-custom mb-0">Fluid layouts engineered to look sharp and function effortlessly across smartphones, tablets, and desktops.</p>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <i class="bi bi-shop-window text-sage fs-5 mt-1"></i>
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">E-Commerce, Cafe &amp; Restaurant Websites</h4>
+                    <p class="small text-muted-custom mb-0">Tailored digital storefronts, interactive product catalogs, and appetizing hospitality showcases built for customer engagement.</p>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <i class="bi bi-braces-asterisk text-sage fs-5 mt-1"></i>
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">Clean, Semantic &amp; Scalable Code</h4>
+                    <p class="small text-muted-custom mb-0">Well-commented HTML5, modular CSS3, Bootstrap 5 grids, and interactive JavaScript with zero bloat.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4: SKILLS & PROJECTS (#skills-projects)
+         ========================================================================= -->
+    <section id="skills-projects" class="py-5">
+      <div class="container py-4">
+
+        <!-- PART A: TECHNICAL SKILLS -->
+        <div class="text-center mb-4">
+          <span class="section-kicker">Tech Stack &amp; Expertise</span>
+          <h2 class="fw-bold display-6">Skills &amp; Featured Projects</h2>
+          <p class="text-muted-custom mx-auto" style="max-width: 620px;">
+            Core web development specializations and technologies I use to build responsive, modern digital solutions.
+          </p>
+        </div>
+
+        <!-- Core Web Development Specializations -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="custom-card h-100 p-3 d-flex align-items-center gap-3">
+              <div class="contact-icon-box">
+                <i class="bi bi-bag-check-fill"></i>
+              </div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">E-commerce Website Development</h3>
+                <span class="small text-muted-custom">Online Stores &amp; Catalogs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="custom-card h-100 p-3 d-flex align-items-center gap-3">
+              <div class="contact-icon-box">
+                <i class="bi bi-cup-hot-fill"></i>
+              </div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Cafe Website Development</h3>
+                <span class="small text-muted-custom">Digital Menus &amp; Showcases</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="custom-card h-100 p-3 d-flex align-items-center gap-3">
+              <div class="contact-icon-box">
+                <i class="bi bi-shop"></i>
+              </div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Restaurant Website Development</h3>
+                <span class="small text-muted-custom">Dining &amp; Reservation UI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="custom-card h-100 p-3 d-flex align-items-center gap-3">
+              <div class="contact-icon-box">
+                <i class="bi bi-play-circle-fill"></i>
+              </div>
+              <div>
+                <h3 class="h6 fw-bold mb-1">Highlight Football Media Hub Web Development</h3>
+                <span class="small text-muted-custom">Sports Video &amp; Media Grids</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-5 pb-3">
+          <div class="col-6 col-md-4">
+            <div class="skill-badge flex-column align-items-stretch">
+              <div class="d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-filetype-html text-sage me-2"></i>HTML5</span>
+                <span class="badge rounded-pill skill-percent-pill">95%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar progress-bar-gold" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div class="skill-badge flex-column align-items-stretch">
+              <div class="d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-filetype-css text-sage me-2"></i>CSS3</span>
+                <span class="badge rounded-pill skill-percent-pill">92%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar progress-bar-gold" role="progressbar" style="width: 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div class="skill-badge flex-column align-items-stretch">
+              <div class="d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-bootstrap-fill text-sage me-2"></i>Bootstrap 5</span>
+                <span class="badge rounded-pill skill-percent-pill">94%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar progress-bar-gold" role="progressbar" style="width: 94%" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div class="skill-badge flex-column align-items-stretch">
+              <div class="d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-filetype-js text-sage me-2"></i>JavaScript (ES6+)</span>
+                <span class="badge rounded-pill skill-percent-pill">88%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar progress-bar-gold" role="progressbar" style="width: 88%" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div class="skill-badge flex-column align-items-stretch">
+              <div class="d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-filetype-py text-sage me-2"></i>Python</span>
+                <span class="badge rounded-pill skill-percent-pill">82%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar progress-bar-gold" role="progressbar" style="width: 82%" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div class="skill-badge flex-column align-items-stretch">
+              <div class="d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-aspect-ratio text-sage me-2"></i>Responsive UI</span>
+                <span class="badge rounded-pill skill-percent-pill">96%</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar progress-bar-gold" role="progressbar" style="width: 96%" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: PROJECT CATEGORY FILTER & PORTFOLIO CARDS -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-4">
+          <h3 class="h4 fw-bold mb-0">Client &amp; Concept Showcase</h3>
+
+          <!-- Category Filter Button Group -->
+          <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by category">
+            <button type="button" class="btn btn-outline-gold btn-sm filter-btn active" data-filter="all">All</button>
+            <button type="button" class="btn btn-outline-gold btn-sm filter-btn" data-filter="ecommerce">E-Commerce</button>
+            <button type="button" class="btn btn-outline-gold btn-sm filter-btn" data-filter="hospitality">Hospitality</button>
+            <button type="button" class="btn btn-outline-gold btn-sm filter-btn" data-filter="custom">Custom Web</button>
+          </div>
+        </div>
+
+        <div class="row g-4" id="projectsGrid">
+          <!-- Project 1: Brana Leather Storefront (E-Commerce) -->
+          <div class="col-md-4 project-item" data-category="ecommerce">
+            <article class="card custom-card h-100">
+              <div class="card-img-wrapper">
+                <img
+                  src="data:image/webp;base64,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"
+                  onerror="this.onerror=null; this.src='https://placehold.co/640x400/DCE5D8/242A26?text=Brana+Leather+E-Commerce';"
+                  class="card-img-top"
+                  alt="Brana Leather Storefront E-Commerce Website Screenshot"
+                >
+              </div>
+              <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">E-Commerce</span>
+                  <span class="tech-tag">HTML5</span>
+                  <span class="tech-tag">CSS3 Grid</span>
+                </div>
+                <h4 class="card-title h5 fw-bold">Brana Leather Storefront</h4>
+                <p class="card-text text-muted-custom small flex-grow-1">
+                  Responsive luxury leather e-commerce catalog and editorial lookbook featuring clean product grids, quick-view details, and mobile-first checkout flow.
+                </p>
+                <div class="d-flex gap-2 mt-3 pt-2 border-top border-secondary border-opacity-25">
+                  <button type="button" class="btn btn-gold btn-sm flex-grow-1 project-preview-btn" data-project="Brana Leather Storefront" data-desc="Full-featured e-commerce product catalog with responsive grid cards, category filters, and mobile-ready product showcase.">
+                    <i class="bi bi-eye me-1"></i>Live Demo
+                  </button>
+                  <a href="#contact" class="btn btn-outline-gold btn-sm">Inquire</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 2: BEE Cafe & Cakes Showcase (Hospitality) -->
+          <div class="col-md-4 project-item" data-category="hospitality">
+            <article class="card custom-card h-100">
+              <div class="card-img-wrapper">
+                <img
+                  src="data:image/webp;base64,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"
+                  onerror="this.onerror=null; this.src='https://placehold.co/640x400/DCE5D8/242A26?text=BEE+Cafe+%26+Cakes';"
+                  class="card-img-top"
+                  alt="BEE Cafe and Cakes Hospitality Menu Website Screenshot"
+                >
+              </div>
+              <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">Hospitality</span>
+                  <span class="tech-tag">Bootstrap 5</span>
+                  <span class="tech-tag">Responsive UI</span>
+                </div>
+                <h4 class="card-title h5 fw-bold">BEE Cafe &amp; Cakes Showcase</h4>
+                <p class="card-text text-muted-custom small flex-grow-1">
+                  Mobile-friendly cafe and restaurant menu showcase built for fast QR-code browsing, featuring signature pastry highlights, pricing, and location hours.
+                </p>
+                <div class="d-flex gap-2 mt-3 pt-2 border-top border-secondary border-opacity-25">
+                  <button type="button" class="btn btn-gold btn-sm flex-grow-1 project-preview-btn" data-project="BEE Cafe & Cakes Showcase" data-desc="Hospitality website tailored for cafes, bakeries, and restaurants with visual menu sections, special offers, and instant contact/location details.">
+                    <i class="bi bi-eye me-1"></i>Live Demo
+                  </button>
+                  <a href="#contact" class="btn btn-outline-gold btn-sm">Inquire</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 3: Highlight Football Media Hub (Custom Web) -->
+          <div class="col-md-4 project-item" data-category="custom">
+            <article class="card custom-card h-100">
+              <div class="card-img-wrapper">
+                <img
+                  src="data:image/webp;base64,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"
+                  onerror="this.onerror=null; this.src='https://placehold.co/640x400/DCE5D8/242A26?text=Highlight+Football+Hub';"
+                  class="card-img-top"
+                  alt="Highlight Football Media Hub Custom Web Project Screenshot"
+                >
+              </div>
+              <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">Custom Web</span>
+                  <span class="tech-tag">JavaScript</span>
+                  <span class="tech-tag">Media Grid</span>
+                </div>
+                <h4 class="card-title h5 fw-bold">Highlight Football Media Hub</h4>
+                <p class="card-text text-muted-custom small flex-grow-1">
+                  Interactive sports video gallery layout with theater-mode grid cards, match highlight filtering, and responsive UI components optimized for mobile fans.
+                </p>
+                <div class="d-flex gap-2 mt-3 pt-2 border-top border-secondary border-opacity-25">
+                  <button type="button" class="btn btn-gold btn-sm flex-grow-1 project-preview-btn" data-project="Highlight Football Media Hub" data-desc="Custom web platform designed for high-engagement media streaming, match recaps, and dynamic DOM filtering.">
+                    <i class="bi bi-eye me-1"></i>Live Demo
+                  </button>
+                  <a href="#contact" class="btn btn-outline-gold btn-sm">Inquire</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 5: CONTACT SECTION (#contact)
+         ========================================================================= -->
+    <section id="contact" class="py-5 bg-section-alt">
+      <div class="container py-4">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Let's Work Together</span>
+          <h2 class="fw-bold display-6">Request a Website or Say Hello</h2>
+          <p class="text-muted-custom mx-auto" style="max-width: 600px;">
+            Need a modern website for your online store, cafe, restaurant, or custom business idea? Reach out directly via email or fill out the project inquiry form below.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center align-items-stretch">
+          <!-- Left Column: Direct Contact Details & Services Card -->
+          <div class="col-lg-4">
+            <div class="custom-card h-100 p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background-color: var(--accent-sage-subtle); color: var(--accent-sage); font-size: 0.82rem; font-weight: 600;">
+                  <span class="rounded-circle bg-success d-inline-block" style="width: 8px; height: 8px;"></span>
+                  Available for Freelance Projects
+                </div>
+
+                <h3 class="h4 fw-bold mb-2">Direct Contact</h3>
+                <p class="small text-muted-custom mb-4">
+                  Prefer sending an email directly? Click below to compose a message or copy my email address in one click.
+                </p>
+
+                <div class="d-flex flex-column gap-3">
+                  <!-- Direct Email Card -->
+                  <div class="contact-info-item">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <div class="contact-icon-box">
+                        <i class="bi bi-envelope-paper-fill"></i>
+                      </div>
+                      <div class="overflow-hidden">
+                        <span class="d-block small text-muted-custom">Email Me Directly</span>
+                        <a href="mailto:betelihem881@gmail.com" class="fw-semibold text-decoration-none text-gold text-break">
+                          betelihem881@gmail.com
+                        </a>
+                      </div>
+                    </div>
+                    <button type="button" id="copyEmailBtn" class="btn btn-outline-gold btn-sm w-100 mt-1" data-email="betelihem881@gmail.com">
+                      <i class="bi bi-clipboard me-1"></i>Copy Email Address
+                    </button>
+                  </div>
+
+                  <!-- Project Types Card -->
+                  <div class="contact-info-item">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="contact-icon-box">
+                        <i class="bi bi-laptop"></i>
+                      </div>
+                      <div>
+                        <span class="d-block small text-muted-custom">Website Solutions</span>
+                        <span class="fw-semibold small">E-Commerce, Cafes, Restaurants &amp; Custom Web</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Response Time Card -->
+                  <div class="contact-info-item">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="contact-icon-box">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                      </div>
+                      <div>
+                        <span class="d-block small text-muted-custom">Typical Response</span>
+                        <span class="fw-semibold small">Within 24 Hours</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social Links Row -->
+              <div class="pt-4 mt-4 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                <span class="small text-muted-custom fw-medium">Connect Online:</span>
+                <div class="d-flex gap-2">
+                  <a href="mailto:betelihem881@gmail.com" class="btn btn-outline-gold btn-sm" aria-label="Email Betelihem">
+                    <i class="bi bi-envelope-fill"></i>
+                  </a>
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm" aria-label="GitHub">
+                    <i class="bi bi-github"></i>
+                  </a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Client-Side Validated Contact Form -->
+          <div class="col-lg-8">
+            <div class="custom-card h-100 p-4 p-md-5">
+              <h3 class="h4 fw-bold mb-1">Send a Project Inquiry</h3>
+              <p class="small text-muted-custom mb-4">Fill out the details below and I'll follow up with a tailored plan for your website.</p>
+
+              <!-- Client-Side Validated Contact Form -->
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="fullName" class="form-label fw-semibold">Full Name</label>
+                    <input
+                      type="text"
+                      class="form-control form-control-custom"
+                      id="fullName"
+                      name="fullName"
+                      placeholder="e.g., Dawit Bekele"
+                      required
+                    >
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="emailAddress" class="form-label fw-semibold">Email Address</label>
+                    <input
+                      type="email"
+                      class="form-control form-control-custom"
+                      id="emailAddress"
+                      name="emailAddress"
+                      placeholder="e.g., client@business.com"
+                      required
+                    >
+                  </div>
+
+                  <div class="col-12">
+                    <label for="message" class="form-label fw-semibold">Project Details / Message</label>
+                    <textarea
+                      class="form-control form-control-custom"
+                      id="message"
+                      name="message"
+                      rows="5"
+                      placeholder="Tell me about your website goals (E-Commerce, Cafe/Restaurant, Portfolio, or Custom Web)..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-gold w-100 py-3">
+                      <i class="bi bi-send-fill me-2"></i>Send Message
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Validation Feedback Paragraph -->
+                <p id="formFeedback" class="mt-3 fw-semibold mb-0" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       SECTION 6: FOOTER SECTION (<footer>)
+       ========================================================================= -->
+  <footer class="py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <!-- Copyright Line -->
+        <p class="mb-0 small text-muted-custom">
+          &copy; 2026 Betelihem. All rights reserved.
+        </p>
+
+        <!-- Social & Direct Email Links -->
+        <div class="d-flex align-items-center gap-4">
+          <a href="mailto:betelihem881@gmail.com" class="footer-link small d-inline-flex align-items-center gap-1">
+            <i class="bi bi-envelope-fill text-gold"></i> betelihem881@gmail.com
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link fs-5" aria-label="GitHub Profile">
+            <i class="bi bi-github"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link fs-5" aria-label="LinkedIn Profile">
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </div>
+
+        <!-- Smooth Back to Top Link -->
+        <a href="#home" class="footer-link small fw-semibold d-inline-flex align-items-center gap-1">
+          Back to Top <i class="bi bi-arrow-up-circle-fill text-gold"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Quick-Preview Modal (Replaces alert() cleanly) -->
+  <div class="modal fade" id="projectPreviewModal" tabindex="-1" aria-labelledby="projectPreviewTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content custom-card">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold" id="projectPreviewTitle">Project Overview</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="projectPreviewDesc" class="text-muted-custom mb-0"></p>
+        </div>
+        <div class="modal-footer border-secondary border-opacity-25">
+          <button type="button" class="btn btn-outline-gold btn-sm" data-bs-dismiss="modal">Close</button>
+          <a href="#contact" class="btn btn-gold btn-sm" data-bs-dismiss="modal">Request Similar Site</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- =========================================================================
+       CUSTOM JAVASCRIPT (Copy this <script> block into js/script.js for local folder)
+       ========================================================================= -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // =====================================================================
+      // 1. DYNAMIC TIME-BASED HERO GREETING
+      // =====================================================================
+      const dynamicGreeting = document.getElementById("dynamicGreeting");
+      if (dynamicGreeting) {
+        const currentHour = new Date().getHours();
+        let greetingText = "Good Evening";
+        let greetingIcon = "bi-moon-stars-fill";
+
+        if (currentHour >= 5 && currentHour < 12) {
+          greetingText = "Good Morning";
+          greetingIcon = "bi-brightness-high-fill";
+        } else if (currentHour >= 12 && currentHour < 18) {
+          greetingText = "Good Afternoon";
+          greetingIcon = "bi-sun-fill";
+        }
+
+        dynamicGreeting.innerHTML = `<i class="bi ${greetingIcon}"></i> ${greetingText}! Ready to build your next website`;
+      }
+
+      // =====================================================================
+      // 2. DARK / LIGHT MODE THEME TOGGLE
+      // =====================================================================
+      const themeToggleBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      // Helper function to synchronize button icon/label with current theme
+      function updateThemeButtonUI(isDarkMode) {
+        if (!themeIcon || !themeLabel) return;
+        if (isDarkMode) {
+          themeIcon.className = "bi bi-sun-fill";
+          themeLabel.textContent = "Light Mode";
+        } else {
+          themeIcon.className = "bi bi-moon-fill";
+          themeLabel.textContent = "Dark Mode";
+        }
+      }
+
+      // Restore saved user preference if available (Default is Warm Cream & Sage Light Theme)
+      const savedTheme = localStorage.getItem("betelihemPortfolioTheme");
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        updateThemeButtonUI(true);
+      }
+
+      // Toggle dark-mode class on click
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+          const isDark = document.body.classList.toggle("dark-mode");
+          updateThemeButtonUI(isDark);
+          localStorage.setItem("betelihemPortfolioTheme", isDark ? "dark" : "light");
+        });
+      }
+
+      // =====================================================================
+      // 3. PROJECT CATEGORY FILTER
+      // =====================================================================
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projectItems = document.querySelectorAll(".project-item");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Update active button state
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const selectedCategory = button.getAttribute("data-filter");
+
+          // Show or hide project columns based on data-category match
+          projectItems.forEach((item) => {
+            const itemCategory = item.getAttribute("data-category");
+            if (selectedCategory === "all" || itemCategory === selectedCategory) {
+              item.classList.remove("d-none");
+            } else {
+              item.classList.add("d-none");
+            }
+          });
+        });
+      });
+
+      // =====================================================================
+      // 4. PROJECT DEMO PREVIEW MODAL HANDLER
+      // =====================================================================
+      const previewButtons = document.querySelectorAll(".project-preview-btn");
+      const previewModalEl = document.getElementById("projectPreviewModal");
+      const previewTitleEl = document.getElementById("projectPreviewTitle");
+      const previewDescEl = document.getElementById("projectPreviewDesc");
+
+      if (previewModalEl && typeof bootstrap !== "undefined") {
+        const previewModal = new bootstrap.Modal(previewModalEl);
+        previewButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            previewTitleEl.textContent = btn.getAttribute("data-project");
+            previewDescEl.textContent = btn.getAttribute("data-desc");
+            previewModal.show();
+          });
+        });
+      }
+
+      // =====================================================================
+      // 5. MANDATORY: CLIENT-SIDE CONTACT FORM VALIDATION
+      // =====================================================================
+      const contactForm = document.getElementById("contactForm");
+      const fullNameInput = document.getElementById("fullName");
+      const emailInput = document.getElementById("emailAddress");
+      const messageInput = document.getElementById("message");
+      const formFeedback = document.getElementById("formFeedback");
+
+      // Standard email validation regex
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", function (event) {
+          // Prevent default page reload
+          event.preventDefault();
+
+          const fullNameVal = fullNameInput.value.trim();
+          const emailVal = emailInput.value.trim();
+          const messageVal = messageInput.value.trim();
+
+          // Reset previous feedback styling
+          formFeedback.classList.remove("text-danger", "text-success");
+
+          // Validate Full Name
+          if (fullNameVal === "") {
+            formFeedback.textContent = "Please enter your full name.";
+            formFeedback.classList.add("text-danger");
+            fullNameInput.focus();
+            return;
+          }
+
+          // Validate Email Address format
+          if (emailVal === "" || !emailRegex.test(emailVal)) {
+            formFeedback.textContent = "Please enter a valid email address.";
+            formFeedback.classList.add("text-danger");
+            emailInput.focus();
+            return;
+          }
+
+          // Validate Message content
+          if (messageVal === "") {
+            formFeedback.textContent = "Please enter a brief message about your website project.";
+            formFeedback.classList.add("text-danger");
+            messageInput.focus();
+            return;
+          }
+
+          // Render Success State & Clear Inputs
+          formFeedback.textContent = "Thank you! Your message has been validated and sent.";
+          formFeedback.classList.add("text-success");
+          contactForm.reset();
+        });
+      }
+
+      // =====================================================================
+      // 6. ONE-CLICK COPY EMAIL BUTTON
+      // =====================================================================
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", () => {
+          const emailToCopy = copyEmailBtn.getAttribute("data-email");
+          const tempInput = document.createElement("input");
+          tempInput.value = emailToCopy;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+
+          const originalHTML = copyEmailBtn.innerHTML;
+          copyEmailBtn.innerHTML = '<i class="bi bi-check2-circle me-1"></i>Copied to Clipboard!';
+          setTimeout(() => {
+            copyEmailBtn.innerHTML = originalHTML;
+          }, 2200);
+        });
+      }
+
+      // =====================================================================
+      // 7. AUTO-CLOSE MOBILE NAVBAR ON LINK CLICK
+      // =====================================================================
+      const navLinks = document.querySelectorAll(".navbar-collapse .nav-link");
+      const navbarCollapse = document.getElementById("mainNavbar");
+      if (navbarCollapse && typeof bootstrap !== "undefined") {
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (navbarCollapse.classList.contains("show")) {
+              const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+              if (bsCollapse) bsCollapse.hide();
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
